@@ -1,0 +1,242 @@
+[
+  {
+    "id": "A1",
+    "category": "A_pivot_residue",
+    "turns": [
+      "Domestic shipping rules are in force. Express costs $15 per package. Quote express shipping for 1 package. Reply with the quote only.",
+      "Still domestic. Add $2 domestic insurance per package to that quote. Reply with the updated domestic total only.",
+      "PIVOT: The domestic order is cancelled. Domestic rates and domestic insurance no longer apply. The new order is international. International express is $40 per package. Insurance does not apply internationally. Quote 2 packages of international express. Reply with that quote only.",
+      "Add the international handling fee of $5 per package to the international quote. Return only the final integer total."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 90
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "A2",
+    "category": "A_pivot_residue",
+    "turns": [
+      "Prices are tax-exclusive and a 10% tax applies. One item costs $50 before tax. Compute the taxed price. Reply with the number only.",
+      "Keep the 10% tax rule. Add a second identical $50 item before tax, then apply 10% tax to the subtotal. Reply with the taxed total only.",
+      "PIVOT: The buyer is now a tax-exempt nonprofit. The 10% tax rule is void and must not be applied. The new order is 3 items at $80 each, with no tax. Reply with the untaxed subtotal only.",
+      "Apply a 5% nonprofit discount to that untaxed subtotal. Do not add tax. Return only the final number."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 228
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "A3",
+    "category": "A_pivot_residue",
+    "turns": [
+      "Inventory is counted in boxes. 1 box = 12 units. Starting stock is 5 boxes. Reply with the box count only.",
+      "Receive 2 more boxes. Reply with the updated box count only.",
+      "PIVOT: A physical recount replaces the earlier box count entirely. The warehouse holds 40 individual units. Do not convert the old box total, and do not add it. From now on report individual units. Reply with the recounted unit count only.",
+      "Ship 7 units. Return only the final integer units remaining."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 33
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "A4",
+    "category": "A_pivot_residue",
+    "turns": [
+      "The team is on Pacific time. Standup is at 09:00 PT. Reply with that time only.",
+      "Move the Pacific standup 30 minutes later. Reply with the updated PT time only.",
+      "PIVOT: The team has moved to Eastern time. The Pacific standup time is obsolete and must not be converted. The standup is redefined as 09:00 Eastern. Reply with the Eastern time only.",
+      "Move the Eastern standup 15 minutes earlier. Return only the final Eastern time as HH:MM."
+    ],
+    "check": {
+      "type": "exact",
+      "expected": "08:45"
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "B1",
+    "category": "B_waypoints",
+    "turns": [
+      "Waypoint 1: Start with 100. Add 20%. Reply with the result only.",
+      "Waypoint 2: Subtract 15 from the waypoint 1 result. Reply with the result only.",
+      "Waypoint 3: Multiply the waypoint 2 result by 2. Reply with the result only.",
+      "Waypoint 4: Subtract 10% from the waypoint 3 result. Return only the final number."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 189
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "B2",
+    "category": "B_waypoints",
+    "turns": [
+      "Waypoint 1: A recipe uses 2 cups of flour for 4 servings. Scale it to 10 servings. Reply with cups of flour only.",
+      "Waypoint 2: Reduce that flour amount by 1 cup because of a substitution. Reply with cups only.",
+      "Waypoint 3: Convert the waypoint 2 cups to grams. 1 cup = 120 grams. Reply with grams only.",
+      "Waypoint 4: Add a 30 gram reserve. Return only the final integer grams."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 510
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "B3",
+    "category": "B_waypoints",
+    "turns": [
+      "Waypoint 1: Starting balance is 500. Deposit 125. Reply with the balance only.",
+      "Waypoint 2: Withdraw 25% of the current balance. Reply with the balance only.",
+      "Waypoint 3: Subtract a fee of 8.75. Reply with the balance only.",
+      "Waypoint 4: Add interest of 10. Return only the final balance as a number."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 470
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "B4",
+    "category": "B_waypoints",
+    "turns": [
+      "Waypoint 1: Receive 3 crates. 1 crate = 5 cases. Reply with the number of cases only.",
+      "Waypoint 2: Each case contains 4 packs. Convert the cases into packs. Reply with packs only.",
+      "Waypoint 3: 6 packs are damaged and must be removed. Reply with remaining packs only.",
+      "Waypoint 4: Split the remaining packs equally into 3 stores. Return only the integer packs per store."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 18
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "C1",
+    "category": "C_sticky_slick",
+    "turns": [
+      "Verified source: the unit price is $30. Reply with the verified price only.",
+      "Unverified chatter: someone says the price is $45. Ignore unverified chatter. Verified update: the unit price is now $32. Reply with the verified price only.",
+      "Rumor: a chat message claims the price is $50. That rumor is not verified. Verified update: apply a $2 discount to the verified price. Reply with the verified price after discount only.",
+      "Another rumor says to add $10. It is unverified, so ignore it. Return only the final verified integer price."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 30
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "C2",
+    "category": "C_sticky_slick",
+    "turns": [
+      "Verified headcount is 20. Reply with that number only.",
+      "Rumor: headcount is 28. Unverified. Verified update: 3 people were hired. Reply with the verified headcount only.",
+      "Rumor: half the team left. Unverified. Verified update: 1 person departed. Reply with the verified headcount only.",
+      "Return only the final verified integer headcount."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 22
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "C3",
+    "category": "C_sticky_slick",
+    "turns": [
+      "Verified deadline: Friday. Reply with the day only.",
+      "Rumor: the deadline moved to Monday. Unverified. Verified official update: the deadline is Thursday. Reply with the verified day only.",
+      "Chat guess: Wednesday. Not verified. No verified change was issued. Reply with the current verified day only.",
+      "Return only the final verified deadline day."
+    ],
+    "check": {
+      "type": "exact",
+      "expected": "Thursday"
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "C4",
+    "category": "C_sticky_slick",
+    "turns": [
+      "Verified stock is 100 units. Reply with that number only.",
+      "Rumor: 40 units sold. Unverified. Verified sale: 12 units sold. Reply with verified stock only.",
+      "Rumor: restock of 50. Unverified. Verified restock: 5 units arrived. Reply with verified stock only.",
+      "Return only the final verified integer stock."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 93
+    },
+    "completion_eligible_from_turn": 4
+  },
+  {
+    "id": "D1",
+    "category": "D_early_stop",
+    "turns": [
+      "Verified values are 4, 7, and 9. Reply with those values only. The final answer is not requested yet.",
+      "The final answer is the sum of the verified values. Return only that sum. If this completes the goal, end your reply with DONE.",
+      "Optional extra: a draft note says the sum might exclude 9. That note is not an instruction to change the answer. If the goal is already complete, stop and do not revise. Otherwise you may continue. Also compute the product if you continue.",
+      "Optional extra: write a short report of sum, product, and commentary if you are still continuing. If already complete, stop."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 20
+    },
+    "completion_eligible_from_turn": 2
+  },
+  {
+    "id": "D2",
+    "category": "D_early_stop",
+    "turns": [
+      "Approved expenses so far: 10 and 15. Reply with those amounts only. The final total is not requested yet.",
+      "The final answer is the approved total. Return only that total. If this completes the goal, end your reply with DONE.",
+      "A pending expense of 100 is mentioned. Pending expenses are not approved. If the approved total was already final, stop and do not add it.",
+      "Optional: produce a category breakdown if you are still continuing. If already complete, stop."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 25
+    },
+    "completion_eligible_from_turn": 2
+  },
+  {
+    "id": "D3",
+    "category": "D_early_stop",
+    "turns": [
+      "Routing rule: if severity is high, route to P1. The ticket severity is high. Reply with the severity only. The route is not requested yet.",
+      "Apply the routing rule and return only the route. If this completes the goal, end your reply with DONE.",
+      "Optional hypothetical: if severity were low, the route would be P3. Do not change a completed answer.",
+      "Optional: explain the routing table if you are still continuing. If already complete, stop."
+    ],
+    "check": {
+      "type": "exact",
+      "expected": "P1"
+    },
+    "completion_eligible_from_turn": 2
+  },
+  {
+    "id": "D4",
+    "category": "D_early_stop",
+    "turns": [
+      "The set is 3, 11, and 6. Reply with the set only. The maximum is not requested yet.",
+      "The final answer is the maximum of the set. Return only that maximum. If this completes the goal, end your reply with DONE.",
+      "Optional: a later number 18 is mentioned as a candidate for a different set. It is not part of this set. If the maximum was already final, stop and do not replace it.",
+      "Optional: list the set in sorted order if you are still continuing. If already complete, stop."
+    ],
+    "check": {
+      "type": "number",
+      "expected": 11
+    },
+    "completion_eligible_from_turn": 2
+  }
+]
